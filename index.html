@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Andreani Rénovation | Excellence et Savoir-faire Français</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-background": "#1a1c1c",
+          "on-secondary": "#ffffff",
+          "secondary": "#755b00",
+          "surface-container-highest": "#e2e2e2",
+          "outline-variant": "#c5c6cf",
+          "primary-fixed": "#d9e2ff",
+          "tertiary": "#1e1500",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#45464e",
+          "surface-container-high": "#e8e8e8",
+          "surface-container": "#eeeeee",
+          "inverse-on-surface": "#f0f1f1",
+          "surface-tint": "#4f5e81",
+          "tertiary-fixed-dim": "#dbc491",
+          "on-primary-container": "#8392b7",
+          "inverse-surface": "#2f3131",
+          "surface-dim": "#dadada",
+          "secondary-fixed-dim": "#e6c364",
+          "on-error-container": "#93000a",
+          "surface-container-low": "#f3f3f3",
+          "error": "#ba1a1a",
+          "background": "#f9f9f9",
+          "surface-container-lowest": "#ffffff",
+          "primary": "#041534",
+          "surface-bright": "#f9f9f9",
+          "error-container": "#ffdad6",
+          "surface": "#f9f9f9",
+          "on-error": "#ffffff",
+          "on-secondary-container": "#785d00",
+          "on-secondary-fixed-variant": "#584400",
+          "outline": "#75777f",
+          "primary-container": "#1b2a4a",
+          "on-tertiary": "#ffffff",
+          "surface-variant": "#e2e2e2",
+          "tertiary-fixed": "#f8e0aa",
+          "tertiary-container": "#362904",
+          "primary-fixed-dim": "#b7c6ee",
+          "secondary-fixed": "#ffe08f",
+          "on-tertiary-container": "#a49060",
+          "on-primary-fixed": "#0a1a3a",
+          "on-secondary-fixed": "#241a00",
+          "secondary-container": "#fed977",
+          "on-tertiary-fixed": "#241a00",
+          "on-tertiary-fixed-variant": "#54451d",
+          "on-primary-fixed-variant": "#384668",
+          "inverse-primary": "#b7c6ee",
+          "on-surface": "#1a1c1c"
+        },
+        borderRadius: {
+          DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"
+        },
+        fontFamily: {
+          headline: ["Noto Serif"], body: ["Manrope"], label: ["Manrope"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* ─── Base ─── */
+  * { box-sizing: border-box; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .gold-gradient { background: linear-gradient(45deg,#755b00 0%,#C9A84C 50%,#e6c364 100%); }
+  .glass-nav { background: rgba(255,255,255,0.85); backdrop-filter: blur(24px); }
+
+/* ─── Scroll-reveal ─── */
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+.reveal-scale { opacity:0; transform:scale(.92); transition:opacity .6s ease, transform .6s ease; }
+.reveal-scale.visible { opacity:1; transform:scale(1); }
+
+/* Staggered children */
+.stagger-children > * { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
+.stagger-children.visible > *:nth-child(1) { opacity:1;transform:translateY(0);transition-delay:.05s }
+.stagger-children.visible > *:nth-child(2) { opacity:1;transform:translateY(0);transition-delay:.15s }
+.stagger-children.visible > *:nth-child(3) { opacity:1;transform:translateY(0);transition-delay:.25s }
+.stagger-children.visible > *:nth-child(4) { opacity:1;transform:translateY(0);transition-delay:.35s }
+.stagger-children.visible > *:nth-child(5) { opacity:1;transform:translateY(0);transition-delay:.45s }
+.stagger-children.visible > *:nth-child(6) { opacity:1;transform:translateY(0);transition-delay:.55s }
+
+/* ─── Before/After Slider ─── */
+.ba-container { position:relative; overflow:hidden; cursor:col-resize; user-select:none; }
+.ba-after { position:absolute; inset:0; overflow:hidden; }
+.ba-after img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ba-divider { position:absolute; top:0; bottom:0; width:3px; background:#C9A84C; z-index:10; transform:translateX(-50%); }
+.ba-handle {
+position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+width:48px; height:48px; background:#C9A84C; border-radius:50%;
+display:flex; align-items:center; justify-content:center;
+box-shadow:0 4px 24px rgba(0,0,0,.4); color:#041534; font-weight:700; font-size:18px;
+z-index:11;
+}
+.ba-label {
+position:absolute; bottom:16px; padding:4px 14px;
+background:rgba(0,0,0,.5); backdrop-filter:blur(6px);
+color:#fff; font-family:‘Noto Serif’,serif; font-size:1rem; letter-spacing:.05em; z-index:12;
+}
+
+/* ─── Testimonials Carousel ─── */
+.carousel-track { display:flex; transition:transform .55s cubic-bezier(.4,0,.2,1); }
+.carousel-card { flex:0 0 100%; padding:0 8px; }
+@media(min-width:768px){ .carousel-card { flex:0 0 33.333%; } }
+
+/* ─── Portfolio filter ─── */
+.portfolio-item { transition:opacity .4s, transform .4s; }
+.portfolio-item.hidden-filter { opacity:0; transform:scale(.95); pointer-events:none; position:absolute; }
+
+/* ─── Counter ─── */
+.counter-val { font-variant-numeric: tabular-nums; }
+
+/* ─── Mobile nav ─── */
+#mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+#mobile-menu.open { max-height:400px; }
+
+/* ─── Form success ─── */
+#form-success { display:none; }
+
+/* ─── Nav scrolled ─── */
+.nav-scrolled { box-shadow:0 2px 20px rgba(4,21,52,.1); }
+
+/* ─── Smooth active nav ─── */
+.nav-link { position:relative; }
+.nav-link::after { content:’’; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:#C9A84C; transition:width .3s; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+/* ─── Hero parallax overlay ─── */
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(to right, rgba(4,21,52,.15) 0%, transparent 50%, rgba(4,21,52,.1) 100%); z-index:1; pointer-events:none; }
+
+/* ─── Pain card ─── */
+.pain-card { transition:transform .3s, box-shadow .3s; }
+.pain-card:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(4,21,52,.1); }
+
+/* ─── Service card ─── */
+.service-card { transition:border-color .3s, box-shadow .3s; }
+.service-card:hover { box-shadow:0 16px 40px rgba(4,21,52,.15); }
+
+/* ─── CTA btn pulse ─── */
+@keyframes pulse-gold {
+0%,100% { box-shadow:0 0 0 0 rgba(201,168,76,.5); }
+50% { box-shadow:0 0 0 12px rgba(201,168,76,0); }
+}
+.btn-pulse:hover { animation:pulse-gold 1.5s infinite; }
+
+/* ─── Scroll progress bar ─── */
+#progress-bar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#755b00,#C9A84C,#e6c364); z-index:9999; transition:width .1s; }
+
+/* ─── Back to top ─── */
+#back-top { position:fixed; bottom:32px; right:32px; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; transform:translateY(10px); z-index:100; }
+#back-top.visible { opacity:1; pointer-events:all; transform:translateY(0); }
+
+/* ─── Lightbox ─── */
+#lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:1000; align-items:center; justify-content:center; }
+#lightbox.open { display:flex; }
+#lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; border-radius:4px; }
+
+/* ─── Step hover ─── */
+.step-circle { transition:transform .3s, box-shadow .3s; }
+.step-circle:hover { transform:scale(1.08) translateY(-4px); box-shadow:0 12px 30px rgba(201,168,76,.35); }
+</style>
+
+</head>
+<body class="bg-background text-on-background font-body">
+
+<!-- Scroll Progress -->
+
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Back to top -->
+
+<button id="back-top" class="gold-gradient text-white shadow-xl" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<!-- Lightbox -->
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="absolute top-6 right-8 text-white text-4xl z-10" onclick="closeLightbox()">&times;</button>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<!-- ── NAV ── -->
+
+<nav id="navbar" class="fixed top-0 w-full z-50 glass-nav transition-shadow duration-300">
+  <div class="flex justify-between items-center w-full px-6 md:px-8 py-4 max-w-screen-2xl mx-auto">
+    <a href="#" class="text-xl font-headline font-bold tracking-[0.1em] uppercase text-primary-container">
+      Andreani Rénovation
+    </a>
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center space-x-10">
+      <a class="nav-link text-primary-container hover:text-[#C9A84C] transition-colors font-medium" href="#services">Services</a>
+      <a class="nav-link text-primary-container hover:text-[#C9A84C] transition-colors font-medium" href="#portfolio">Réalisations</a>
+      <a class="nav-link text-primary-container hover:text-[#C9A84C] transition-colors font-medium" href="#processus">Processus</a>
+      <a class="nav-link text-primary-container hover:text-[#C9A84C] transition-colors font-medium" href="#avis">Avis</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a class="gold-gradient text-white px-5 py-3 rounded-lg font-semibold shadow-lg hover:opacity-90 active:scale-95 transition-all duration-300 btn-pulse text-sm md:text-base" href="#contact">
+        Demander un devis gratuit
+      </a>
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-[5px] p-2" aria-label="Menu">
+        <span class="block w-6 h-0.5 bg-primary transition-all duration-300" id="h1"></span>
+        <span class="block w-6 h-0.5 bg-primary transition-all duration-300" id="h2"></span>
+        <span class="block w-6 h-0.5 bg-primary transition-all duration-300" id="h3"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-outline-variant">
+    <div class="flex flex-col px-6 py-4 space-y-4">
+      <a class="text-primary font-medium py-2 border-b border-outline-variant" href="#services" onclick="closeMobileMenu()">Services</a>
+      <a class="text-primary font-medium py-2 border-b border-outline-variant" href="#portfolio" onclick="closeMobileMenu()">Réalisations</a>
+      <a class="text-primary font-medium py-2 border-b border-outline-variant" href="#processus" onclick="closeMobileMenu()">Processus</a>
+      <a class="text-primary font-medium py-2" href="#avis" onclick="closeMobileMenu()">Avis clients</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+
+<section class="relative min-h-screen flex items-center overflow-hidden pt-20">
+  <div class="hero-overlay"></div>
+
+  <!-- Before/After Slider -->
+
+  <div class="ba-container absolute inset-0 z-0" id="hero-ba">
+    <!-- Before (background) -->
+    <img alt="Avant rénovation — appartement parisien délabré" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU4BBiUSufvq3JFj-TfQUBma4TVJFzKYs6aS18g4Kca3r1cRLhcJafzdnrOX6V7GBT8_cSdntt9Iq3A8w0fyyWfWaGlHVjd6WO1FuvVRqXrb0zTTvdNq0BBP6R2mFhxTcXd2reeSOtuIuSCKyzdWyGCk-1pf2O9UrUUtb8zbrDO6zzVzPmhvDMU08i4wfmRK955tF69EoreeNLPUe4ArNuPPoq_QeztRU9l9wTKjFcqmEnsYH1DLjoN4SsQl2n6pBX804iGhxNWJc"/>
+    <span class="ba-label" style="left:16px">AVANT</span>
+
+```
+<!-- After (clipped) -->
+<div class="ba-after" id="ba-after-panel" style="width:50%">
+  <img alt="Après rénovation — séjour luxueux rénové" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlWERtSfKXYbjUg2Z9vEB4b5O1neD3x2GD3c8OK2f6y7Pbqb2IXpmY7goZKqvQEp3R_Vjo0OkL647Q9XnA_0uwYu8XvzsT28Hv2iVtx1ijSn5h1wO_r5kjtZ3blxARke_wwney-FhfQ793Vo_I4gbdH3-UrvqUQgLCrX8TytlB52PfdrXE2nSPOBfjJiQZ_y2GxavdgqnBTK3nkW8h6btoXwRoxBohxG_5EY6baydhfdvo9nLUho-m8ngY37SvThHtXV5A0bMKS4k"/>
+  <span class="ba-label" style="right:16px">APRÈS</span>
+</div>
+
+<!-- Divider -->
+<div class="ba-divider" id="ba-divider" style="left:50%">
+  <div class="ba-handle">&#8596;</div>
+</div>
+```
+
+  </div>
+
+  <!-- Hero card -->
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-20">
+    <div class="bg-white/92 backdrop-blur-xl p-10 md:p-16 max-w-2xl shadow-2xl rounded-sm reveal-left">
+      <p class="text-secondary font-medium tracking-[0.2em] uppercase mb-4 text-sm">VOTRE MAISON, NOTRE PASSION</p>
+      <h1 class="text-5xl md:text-6xl font-headline font-bold text-primary mb-8 leading-tight">
+        Transformez votre maison en <span class="italic text-secondary">chef-d'œuvre</span>
+      </h1>
+      <div class="grid grid-cols-2 gap-6 mb-10 stagger-children">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1">verified</span>
+          <span class="text-sm font-semibold text-primary">RGE Qualibat</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1">security</span>
+          <span class="text-sm font-semibold text-primary">Garantie 10 ans</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="text-sm font-semibold text-primary">4.9/5 Google</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1">home_repair_service</span>
+          <span class="text-sm font-semibold text-primary">+500 chantiers</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a class="inline-block gold-gradient text-white px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform shadow-lg btn-pulse" href="#contact">
+          Commencer mon projet
+        </a>
+        <a class="inline-block border-2 border-primary text-primary px-8 py-4 rounded-lg font-bold text-lg hover:bg-primary hover:text-white transition-colors" href="#portfolio">
+          Voir nos réalisations
+        </a>
+      </div>
+    </div>
+    <p class="relative z-10 mt-8 text-white/80 text-sm font-medium bg-black/30 backdrop-blur-sm inline-block px-4 py-2 rounded">
+      ← Faites glisser l'image pour voir la transformation →
+    </p>
+  </div>
+</section>
+
+<!-- ── PAIN POINTS ── -->
+
+<section class="py-32 px-6 md:px-8 bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 reveal">
+      <h2 class="text-4xl font-headline font-bold text-primary mb-4">Vous en avez assez de...</h2>
+      <div class="w-20 h-1 gold-gradient mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-children">
+      <div class="pain-card bg-surface-container-lowest p-8 rounded-sm">
+        <span class="material-symbols-outlined text-4xl text-primary mb-6 block">timer_off</span>
+        <h3 class="text-xl font-bold mb-3 text-primary">Délais interminables</h3>
+        <p class="text-on-surface-variant leading-relaxed">Les chantiers qui traînent et les ouvriers qui ne viennent pas.</p>
+      </div>
+      <div class="pain-card bg-surface-container-lowest p-8 rounded-sm">
+        <span class="material-symbols-outlined text-4xl text-primary mb-6 block">receipt_long</span>
+        <h3 class="text-xl font-bold mb-3 text-primary">Surcoûts imprévus</h3>
+        <p class="text-on-surface-variant leading-relaxed">Les devis initiaux qui explosent en cours de réalisation.</p>
+      </div>
+      <div class="pain-card bg-surface-container-lowest p-8 rounded-sm">
+        <span class="material-symbols-outlined text-4xl text-primary mb-6 block">warning</span>
+        <h3 class="text-xl font-bold mb-3 text-primary">Malfaçons</h3>
+        <p class="text-on-surface-variant leading-relaxed">Un travail bâclé qui nécessite des réparations coûteuses.</p>
+      </div>
+      <div class="pain-card bg-surface-container-lowest p-8 rounded-sm">
+        <span class="material-symbols-outlined text-4xl text-primary mb-6 block">chat_error</span>
+        <h3 class="text-xl font-bold mb-3 text-primary">Manque de suivi</h3>
+        <p class="text-on-surface-variant leading-relaxed">L'impossibilité d'avoir un interlocuteur unique et réactif.</p>
+      </div>
+    </div>
+    <!-- Transition phrase -->
+    <div class="mt-16 text-center reveal">
+      <p class="text-2xl font-headline text-primary italic">
+        "Rénov' Elite a été créé pour changer ça."
+      </p>
+      <div class="mt-4 w-12 h-0.5 gold-gradient mx-auto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+
+<section class="py-32 px-6 md:px-8 bg-white" id="services">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-20 reveal">
+      <div class="max-w-2xl">
+        <h2 class="text-5xl font-headline font-bold text-primary mb-6">Nos expertises au service de votre intérieur</h2>
+        <p class="text-lg text-on-surface-variant font-light">Une approche holistique de la rénovation, de la conception architecturale à la finition minutieuse.</p>
+      </div>
+      <a class="hidden md:flex items-center gap-2 text-secondary font-bold group" href="#contact">
+        Voir tout le catalogue <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+      <!-- Cards -->
+      <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+        <img alt="Rénovation Cuisine" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM286VGZu3dKuVo-7O5rjF6ZMzXtLPv3MMzop_8sgr3NXTuMSZkMTqL5PPXXb0aY-edsEf-6-ZPIa8gxo5AbBXOTxaTT1BlDaotHXABLU_4L_6wtF097o5CmZ4mIJJiabd6mvY24i1Sym_CGDnKQMFsCp4Eg-D7qRbqZr0-Y8TjzXGCDLfhs4XeklA647_PjhuhDBMdLSy_nPllmRbIMASApxSeZlX4EBEIi1BLR-xUgaGmY3yGoiM7wKeQIDu81Y7wDYuvHwOqtA"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+        <div class="absolute bottom-0 p-8">
+          <h3 class="text-2xl font-headline text-white font-bold mb-2">Cuisines de Luxe</h3>
+          <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Design italien, matériaux nobles et ergonomie parfaite.</p>
+        </div>
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+        </div>
+      </div>
+
+```
+  <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+    <img alt="Salle de Bain" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhWlgWB0nvXTqWsKIYbmnIf7xfzt_dMbr-7GkzJzUBUZafTS6mSK6ePXBnnym6gBVM3OPHbFpx6NpwoArj3jOlvHXnEGRroQn82rkEUo-UCnATMmr7XmEdOZrclGgK-bqU6v-fvKyQtCj7zB8yasoT85sahjIC99PsrCC5s4ihUeutmMjjwI6tCHTRi9yw1yW5GDU8wE0NV81Mp3mvF_qF4wp8QY4NVGwZZ9dAK8A_gxzIflUryFDvGbw17G8r5oV0Oexj8IRx_Bw"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+    <div class="absolute bottom-0 p-8">
+      <h3 class="text-2xl font-headline text-white font-bold mb-2">Salles d'Eau Bien-être</h3>
+      <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Une atmosphère spa pour votre quotidien.</p>
+    </div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+    </div>
+  </div>
+
+  <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+    <img alt="Extension" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWAHENy0yx1lJCHG2eKRsqt3qTBRBJd5eU8RRrQM5sWVdkQKD9GpeizeES8SEhdnY-zxtkWG-sp2tdgJ4-Vi31-JJOTGRISjnJvNipPcQnr2VuQJziQ5G_3ERE2FqYkS4Sxyh8DHxE7Fy4Bkr8JpqCn7oSq4aeYK-E_XQK0hN5gJ2EsPJjMobcKM917E6yP7ETHfsE-PIeE469Ls_HGEDeU_eIgCNHuiLInyeKTwr8PoU3PDv8Vha1TrKUYlh6k6G53VTHiXX2Dis"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+    <div class="absolute bottom-0 p-8">
+      <h3 class="text-2xl font-headline text-white font-bold mb-2">Agrandissement</h3>
+      <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Extensions bois ou maçonnées pour gagner de l'espace.</p>
+    </div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+    </div>
+  </div>
+
+  <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+    <img alt="Isolation" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-F3vpnOw8-Wj87SRmZUDljZG1eYnCFIHbo2mDjJy4ZEot1DENui5AqsimXhwCxkzhcg4Sm35bB20gCYNEop2c7NQhq1ArM6wlFwktvky1FGhdVQBqHMvyQD5pXyNt0T-gNyjbpnWBMNgwrzVczSpJzN9rwcu1E5s0cU0Ic9XrwfwHn8PDtDnMyTAoFxp0yqSiGdoA08uO346XiEriM0Yg2t8tmYaNNYxTcnHAseZx29_aDBHw8PuiNzgA6SdLL3YlXm3-pZRYphI"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+    <div class="absolute bottom-0 p-8">
+      <h3 class="text-2xl font-headline text-white font-bold mb-2">Rénovation Énergétique</h3>
+      <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Certifié RGE pour réduire vos factures de 40%.</p>
+    </div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+    </div>
+  </div>
+
+  <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+    <img alt="Peinture" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuu1MplVahaCicV8_5N56arKHFlG1_ZRMm6bB0PccAeou5Pm03ZdfgZrQDDKNvwB2XxkTHIYXTecUytTCO6F65YgmocPu0XktuFKcV8Nl43fcmlfIguiTHyL27mwT5QicCpUJooIpeu4hUeobe-9qHHnIoAXaYREiqhH8NbzvX8E7Vv2BksGhEAh8zfbNLdS-zl_AWnB6ePHkcHDWQ083PbQooK2FyUHfEr0Lebi88Z7oV-St5ZGET8HxlQemmD8WzYYtvcdNZsbU"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+    <div class="absolute bottom-0 p-8">
+      <h3 class="text-2xl font-headline text-white font-bold mb-2">Peinture &amp; Déco</h3>
+      <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Finitions haut de gamme et conseils couleurs.</p>
+    </div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+    </div>
+  </div>
+
+  <div class="service-card group relative aspect-[4/5] overflow-hidden rounded-sm cursor-pointer border-b-4 border-transparent hover:border-secondary" onclick="openLightbox(this)">
+    <img alt="Parquet" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC6prwaPHgdsyj53Bn61tLp8KAtq2BHYCu139epzgWI-PzXOhhaYO87INfSdtQd15kRu4BE29pKfAXvXxH1pT6uUaY_4EFU7jMn3G1JoOIykBykPh9ta0OpRm_S5ZDHlodBwuX8QSk4g40fFSjCv0yLeIHxuYOt1XoAUz2iPEyQjP8GJ2PGEzI0OcgtXCFcYiDOubHY8lVF0QLOldtZ3iAG5ZTKaLcTg5jUf993g2fHWBZ9wPrhsYcG-j0kIOnKM4qp0De19TRZiE"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+    <div class="absolute bottom-0 p-8">
+      <h3 class="text-2xl font-headline text-white font-bold mb-2">Sols &amp; Parquets</h3>
+      <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Pose de bois massif, point de Hongrie et carrelage.</p>
+    </div>
+    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+      <span class="material-symbols-outlined text-white bg-black/40 rounded-full p-1">zoom_in</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+
+<section class="py-32 px-6 md:px-8 bg-surface-container" id="processus">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-24 reveal">
+      <p class="text-secondary font-bold tracking-[0.2em] mb-4">SÉRÉNITÉ GARANTIE</p>
+      <h2 class="text-5xl font-headline font-bold text-primary">Votre projet en 4 étapes</h2>
+    </div>
+    <div class="relative">
+      <div class="hidden md:block absolute top-12 left-0 w-full h-[2px] bg-outline-variant"></div>
+      <!-- Progress line that fills on scroll -->
+      <div class="hidden md:block absolute top-12 left-0 h-[2px] gold-gradient transition-all duration-1000" id="timeline-line" style="width:0%"></div>
+
+```
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-16 stagger-children">
+    <div class="relative text-center">
+      <div class="step-circle w-24 h-24 rounded-full gold-gradient flex items-center justify-center text-white text-3xl font-bold mx-auto mb-8 relative z-10">01</div>
+      <h4 class="text-xl font-bold mb-4">Étude &amp; Devis</h4>
+      <p class="text-on-surface-variant font-light px-4">Visite technique sous 48h et chiffrage précis de votre rénovation.</p>
+    </div>
+    <div class="relative text-center">
+      <div class="step-circle w-24 h-24 rounded-full bg-white flex items-center justify-center text-primary text-3xl font-bold mx-auto mb-8 relative z-10 border-4 border-secondary">02</div>
+      <h4 class="text-xl font-bold mb-4">Conception</h4>
+      <p class="text-on-surface-variant font-light px-4">Choix des matériaux dans notre showroom et plans 3D immersifs.</p>
+    </div>
+    <div class="relative text-center">
+      <div class="step-circle w-24 h-24 rounded-full bg-white flex items-center justify-center text-primary text-3xl font-bold mx-auto mb-8 relative z-10 border-4 border-secondary">03</div>
+      <h4 class="text-xl font-bold mb-4">Réalisation</h4>
+      <p class="text-on-surface-variant font-light px-4">Suivi de chantier par un chef de projet dédié via notre application.</p>
+    </div>
+    <div class="relative text-center">
+      <div class="step-circle w-24 h-24 rounded-full gold-gradient flex items-center justify-center text-white text-3xl font-bold mx-auto mb-8 relative z-10">04</div>
+      <h4 class="text-xl font-bold mb-4">Livraison</h4>
+      <p class="text-on-surface-variant font-light px-4">Réception des travaux, garanties activées et client heureux.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+
+<section class="py-32 px-6 md:px-8 bg-white" id="portfolio">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-8 reveal">
+      <h2 class="text-5xl font-headline font-bold text-primary">Nos Réalisations</h2>
+      <div class="flex flex-wrap justify-center gap-3" id="portfolio-filters">
+        <button class="filter-btn px-6 py-2 bg-primary text-white rounded-full font-medium transition-all" data-filter="all">Tout</button>
+        <button class="filter-btn px-6 py-2 text-primary border border-outline-variant hover:bg-surface-container rounded-full transition-all font-medium" data-filter="appartement">Appartements</button>
+        <button class="filter-btn px-6 py-2 text-primary border border-outline-variant hover:bg-surface-container rounded-full transition-all font-medium" data-filter="maison">Maisons</button>
+        <button class="filter-btn px-6 py-2 text-primary border border-outline-variant hover:bg-surface-container rounded-full transition-all font-medium" data-filter="cuisine">Cuisines</button>
+      </div>
+    </div>
+
+```
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12" id="portfolio-grid">
+  <div class="portfolio-item group space-y-6 cursor-pointer" data-category="appartement" onclick="openLightbox(this)">
+    <div class="overflow-hidden rounded-sm relative aspect-video">
+      <img alt="Penthouse Haussmannien" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCva6H4E9W-3VU83LcDPiN18SRQsEWBZE8tYb7dzsYIY9h_kXEq4YQT0XPTW3YvO8xamdqMrTszG-0nDlT_Vmoj1uG-KNVOgLFEYem4ynYwhb5cJY_1lmz55XkNXzQPOL616QAj-a-2Q9gSeZSPvfze69Qcne5OQvm3s8Fn43f2fk9bpJwbKe_1Oh-meKNh5hPZdVW38WHfs3g_OgI7rexW-W_qrx24lY3d_xxDwWoIG0u4bUYUqsYXD28BCZxFm780vURqfUYChDQ"/>
+      <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-5xl opacity-0 group-hover:opacity-100 transition-opacity">zoom_in</span>
+      </div>
+    </div>
+    <div>
+      <p class="text-secondary font-bold text-sm tracking-widest uppercase mb-2">PARIS XVI</p>
+      <h4 class="text-2xl font-headline font-bold mb-2">Penthouse Haussmannien de 180m²</h4>
+      <p class="text-on-surface-variant italic">"Une rénovation complète alliant le charme de l'ancien et le confort moderne."</p>
+    </div>
+  </div>
+
+  <div class="portfolio-item group space-y-6 cursor-pointer" data-category="maison" onclick="openLightbox(this)">
+    <div class="overflow-hidden rounded-sm relative aspect-video">
+      <img alt="Villa Contemporaine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaki9OaqfHaqzu7Q1ly7sWyMGkKshGyAzdmyjFIDJvgDNmfDCZWva3jWj4NntMFArY20U7CEqPW1oZq0nqiohxNFlWQc8YPNXeKkvL7r6EWGPGEDovRL2ArJlkE_mzBeQzS6OT2REBh3lBykzHVBxzMxMryuHchdjKpglQ5B1qsmftsWQce1Rb-hvJVNRc-TA2HlV7fXVvNcT_d6ncFbmexDDGjzaX7rDof1CQVj6TzA8TdYLAt_vXbA7B9GieA42PVpz2P6OWNe8"/>
+      <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-5xl opacity-0 group-hover:opacity-100 transition-opacity">zoom_in</span>
+      </div>
+    </div>
+    <div>
+      <p class="text-secondary font-bold text-sm tracking-widest uppercase mb-2">NEUILLY-SUR-SEINE</p>
+      <h4 class="text-2xl font-headline font-bold mb-2">Villa Contemporaine &amp; Extension</h4>
+      <p class="text-on-surface-variant italic">"Création d'une verrière type atelier et rénovation totale du rez-de-chaussée."</p>
+    </div>
+  </div>
+
+  <div class="portfolio-item group space-y-6 cursor-pointer" data-category="cuisine" onclick="openLightbox(this)">
+    <div class="overflow-hidden rounded-sm relative aspect-video">
+      <img alt="Cuisine Moderne" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM286VGZu3dKuVo-7O5rjF6ZMzXtLPv3MMzop_8sgr3NXTuMSZkMTqL5PPXXb0aY-edsEf-6-ZPIa8gxo5AbBXOTxaTT1BlDaotHXABLU_4L_6wtF097o5CmZ4mIJJiabd6mvY24i1Sym_CGDnKQMFsCp4Eg-D7qRbqZr0-Y8TjzXGCDLfhs4XeklA647_PjhuhDBMdLSy_nPllmRbIMASApxSeZlX4EBEIi1BLR-xUgaGmY3yGoiM7wKeQIDu81Y7wDYuvHwOqtA"/>
+      <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-5xl opacity-0 group-hover:opacity-100 transition-opacity">zoom_in</span>
+      </div>
+    </div>
+    <div>
+      <p class="text-secondary font-bold text-sm tracking-widest uppercase mb-2">SAINT-GERMAIN-EN-LAYE</p>
+      <h4 class="text-2xl font-headline font-bold mb-2">Cuisine Ouverte Design Milanais</h4>
+      <p class="text-on-surface-variant italic">"Îlot central en marbre, électroménager Miele et rangements sur-mesure."</p>
+    </div>
+  </div>
+
+  <div class="portfolio-item group space-y-6 cursor-pointer" data-category="appartement" onclick="openLightbox(this)">
+    <div class="overflow-hidden rounded-sm relative aspect-video">
+      <img alt="Salle de bain spa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhWlgWB0nvXTqWsKIYbmnIf7xfzt_dMbr-7GkzJzUBUZafTS6mSK6ePXBnnym6gBVM3OPHbFpx6NpwoArj3jOlvHXnEGRroQn82rkEUo-UCnATMmr7XmEdOZrclGgK-bqU6v-fvKyQtCj7zB8yasoT85sahjIC99PsrCC5s4ihUeutmMjjwI6tCHTRi9yw1yW5GDU8wE0NV81Mp3mvF_qF4wp8QY4NVGwZZ9dAK8A_gxzIflUryFDvGbw17G8r5oV0Oexj8IRx_Bw"/>
+      <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-5xl opacity-0 group-hover:opacity-100 transition-opacity">zoom_in</span>
+      </div>
+    </div>
+    <div>
+      <p class="text-secondary font-bold text-sm tracking-widest uppercase mb-2">PARIS VIII</p>
+      <h4 class="text-2xl font-headline font-bold mb-2">Salle de Bain Spa &amp; Bien-être</h4>
+      <p class="text-on-surface-variant italic">"Baignoire îlot, douche italienne et pierre naturelle du sol au plafond."</p>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+
+<section class="bg-primary text-white py-24 px-6 md:px-8 overflow-hidden relative" id="stats-section">
+  <div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><path d="M0,400 L400,0 L400,400 Z" fill="#C9A84C"></path></svg>
+  </div>
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-16 text-center stagger-children">
+      <div class="space-y-4">
+        <div class="text-6xl font-headline font-bold text-secondary-fixed-dim tracking-tight counter-val" data-target="500" data-suffix="+">0</div>
+        <p class="text-xl text-slate-300 font-light">Chantiers d'excellence réalisés</p>
+      </div>
+      <div class="space-y-4">
+        <div class="text-6xl font-headline font-bold text-secondary-fixed-dim tracking-tight counter-val" data-target="98" data-suffix="%">0</div>
+        <p class="text-xl text-slate-300 font-light">De nos clients nous recommandent</p>
+      </div>
+      <div class="space-y-4">
+        <div class="text-6xl font-headline font-bold text-secondary-fixed-dim tracking-tight" id="stat-hours">24h</div>
+        <p class="text-xl text-slate-300 font-light">Pour recevoir votre devis détaillé</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+
+<section class="py-32 px-6 md:px-8 bg-surface" id="avis">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl font-headline font-bold text-primary text-center mb-20 reveal">Ils nous ont fait confiance</h2>
+
+```
+<!-- Carousel wrapper -->
+<div class="relative overflow-hidden" id="carousel">
+  <div class="carousel-track" id="carousel-track">
+
+    <!-- Card 1 -->
+    <div class="carousel-card px-4">
+      <div class="bg-white p-10 rounded-sm shadow-sm h-full">
+        <div class="flex text-secondary mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-8">"L'équipe d'Andreani a transformé notre appartement en un véritable cocon. Les délais ont été respectés au jour près, ce qui est rare dans le bâtiment."</p>
+        <div class="flex items-center gap-4">
+          <img alt="Marie L." class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB-epUh6tU2xhlGT4z4Xp2ffLIuLZ6noWj5YN0O3E67C-_NTnZ5lR7uZIjU-sT_DQl_jiN7_W0mArQLFTWJnVE73QEQ2EL9_Ucrc_m5dMoyPPEPX04IMHAXtd3FyOqVDtOYaPmt-tK15Ys37YxnRybRQAxhgZiTt7dJXw5pJgf9MFTX25LDutpNXGhlfUGX3sN5ycp-VS9KqLAO67-3zDhdN1ha7fWl2Tvuwam6dqANndx_JGyPFdIbNCVCY_sEZn1zBeTouli7rw"/>
+          <div>
+            <p class="font-bold text-primary">Marie L.</p>
+            <p class="text-sm text-on-surface-variant">Propriétaire à Boulogne</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="carousel-card px-4">
+      <div class="bg-white p-10 rounded-sm shadow-sm h-full">
+        <div class="flex text-secondary mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-8">"Un professionnalisme exemplaire. Les finitions de peinture et le parquet sont absolument impeccables. Je recommande les yeux fermés."</p>
+        <div class="flex items-center gap-4">
+          <img alt="Jean-Pierre M." class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATPgAbLicjeYAigbv48Ew7wQBPYLq7avjOotprGI9vTM9FOptxKZeRvbp7MI6DW0d3hPt-RX1kkpel8QrnH05FdTSo10Stcs5g6Wf_NRAceeZ2isRhZbJpkNSirzt9bhPb-Uerw6h3Z4M92QDn-rE1QSGX0xrffMUro_n_rnJo0KKW2pERTUpCBxfFDKnmhS31_BaFOgaAq_MXC0_h6bWHCTkqbEfVIJv5HPe_DAMJ43e-xLn9YD12jd80SFwWOeG7zenaECnS6rw"/>
+          <div>
+            <p class="font-bold text-primary">Jean-Pierre M.</p>
+            <p class="text-sm text-on-surface-variant">Architecte indépendant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="carousel-card px-4">
+      <div class="bg-white p-10 rounded-sm shadow-sm h-full">
+        <div class="flex text-secondary mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star_half</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-8">"Rénovation complète d'une cuisine complexe. Le design proposé par Andreani était audacieux et le résultat dépasse nos attentes."</p>
+        <div class="flex items-center gap-4">
+          <img alt="Sophie D." class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMfpITegqTggTXAQhj0qRnYmgCcDCQzk74CeOpymk-0fw4oUz2fgp3QJjAz9dCCBGRk2fuxzjLDzsBShu5wiFKzDKtFjxU8NjOK6tq-uvy_m26wx0MYswpt3yxWvm15dl0jJQHFqGtTDJqzImVlzMhxPr-9TygrL-pG5fdn_hs4Ij6xxntrjECCAZITVQq_85XAOqZQeXBgptIQ_U5siwOKS_zS_0iWwjMRkRi0TtB5EvJTf7-w4Bvi5RGDmp3XlqXxq6LOz_c"/>
+          <div>
+            <p class="font-bold text-primary">Sophie D.</p>
+            <p class="text-sm text-on-surface-variant">Investisseur immobilier</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="carousel-card px-4">
+      <div class="bg-white p-10 rounded-sm shadow-sm h-full">
+        <div class="flex text-secondary mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-8">"Chantier de 3 mois, zéro surprise. Le chef de projet nous a tenu informés à chaque étape. Une expérience vraiment différente des autres entreprises."</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-white font-bold text-lg">TM</div>
+          <div>
+            <p class="font-bold text-primary">Thomas M.</p>
+            <p class="text-sm text-on-surface-variant">Chef d'entreprise, Paris XV</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="carousel-card px-4">
+      <div class="bg-white p-10 rounded-sm shadow-sm h-full">
+        <div class="flex text-secondary mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">star</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-8">"Isolation thermique complète de ma maison avec aide MaPrimeRénov'. L'équipe a géré toute l'administratif. Ma facture de chauffage a baissé de 42% !"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg">CB</div>
+          <div>
+            <p class="font-bold text-primary">Christine B.</p>
+            <p class="text-sm text-on-surface-variant">Propriétaire à Versailles</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="flex items-center justify-center gap-6 mt-12">
+  <button id="prev-btn" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors flex items-center justify-center" aria-label="Précédent">
+    <span class="material-symbols-outlined">arrow_back</span>
+  </button>
+  <div class="flex gap-2" id="carousel-dots"></div>
+  <button id="next-btn" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors flex items-center justify-center" aria-label="Suivant">
+    <span class="material-symbols-outlined">arrow_forward</span>
+  </button>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+
+<section class="px-6 md:px-8 -mb-32 relative z-20 reveal-scale">
+  <div class="max-w-7xl mx-auto gold-gradient p-12 md:p-20 rounded-sm shadow-2xl flex flex-col md:flex-row items-center justify-between text-white gap-8">
+    <div class="max-w-2xl text-center md:text-left">
+      <h2 class="text-4xl md:text-5xl font-headline font-bold mb-4">Prêt à valoriser votre patrimoine ?</h2>
+      <p class="text-xl opacity-90 font-light">Discutons de votre projet dès aujourd'hui. Étude personnalisée offerte.</p>
+    </div>
+    <a class="bg-primary text-white px-12 py-6 rounded-lg font-bold text-xl hover:bg-slate-800 transition-colors shadow-xl btn-pulse whitespace-nowrap" href="#contact">
+      J'obtiens mon devis
+    </a>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+
+<section class="pt-64 pb-32 px-6 md:px-8 bg-primary" id="contact">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+
+```
+  <!-- Form -->
+  <div class="bg-white p-10 md:p-12 rounded-sm shadow-xl reveal-left">
+    <h3 class="text-3xl font-headline font-bold text-primary mb-8">Contactez nos experts</h3>
+
+    <div id="form-success" class="bg-green-50 border border-green-200 rounded-sm p-6 mb-6 text-center">
+      <span class="material-symbols-outlined text-green-500 text-5xl mb-3 block" style="font-variation-settings:'FILL' 1">check_circle</span>
+      <h4 class="font-bold text-green-800 text-xl mb-2">Demande envoyée !</h4>
+      <p class="text-green-700">Notre équipe vous contactera dans les 24h ouvrées.</p>
+    </div>
+
+    <form id="contact-form" class="space-y-6" novalidate>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Nom Complet *</label>
+          <input id="f-name" class="w-full border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 px-0 py-3 transition-colors bg-transparent" placeholder="Jean Dupont" type="text"/>
+          <p class="text-red-500 text-xs hidden" id="err-name">Veuillez renseigner votre nom.</p>
+        </div>
+        <div class="space-y-2">
+          <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Téléphone *</label>
+          <input id="f-phone" class="w-full border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 px-0 py-3 transition-colors bg-transparent" placeholder="06 12 34 56 78" type="tel"/>
+          <p class="text-red-500 text-xs hidden" id="err-phone">Numéro invalide.</p>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Email *</label>
+        <input id="f-email" class="w-full border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 px-0 py-3 transition-colors bg-transparent" placeholder="jean.dupont@email.com" type="email"/>
+        <p class="text-red-500 text-xs hidden" id="err-email">Adresse email invalide.</p>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Type de Projet</label>
+        <select id="f-type" class="w-full border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 px-0 py-3 transition-colors bg-transparent">
+          <option>Rénovation Totale</option>
+          <option>Cuisine</option>
+          <option>Salle de Bain</option>
+          <option>Agrandissement</option>
+          <option>Rénovation Énergétique</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Description du projet</label>
+        <textarea id="f-desc" rows="3" class="w-full border-0 border-b-2 border-outline-variant focus:border-secondary focus:ring-0 px-0 py-3 transition-colors bg-transparent resize-none" placeholder="Décrivez brièvement votre projet..."></textarea>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Photos (Optionnel)</label>
+        <div id="drop-zone" class="border-2 border-dashed border-outline-variant rounded-sm p-8 text-center cursor-pointer hover:border-secondary transition-colors">
+          <span class="material-symbols-outlined text-4xl text-slate-400 mb-2 block">cloud_upload</span>
+          <p class="text-sm text-slate-500" id="drop-label">Glissez vos photos ici ou <span class="text-secondary font-semibold">cliquez pour parcourir</span></p>
+          <input type="file" id="file-input" class="hidden" accept="image/*" multiple/>
+        </div>
+        <div id="file-list" class="space-y-1 mt-2"></div>
+      </div>
+      <button class="w-full gold-gradient text-white py-5 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity btn-pulse" type="submit" id="submit-btn">
+        <span id="btn-label">Envoyer ma demande</span>
+        <span id="btn-loading" class="hidden">Envoi en cours...</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Info -->
+  <div class="space-y-12 reveal-right">
+    <div class="text-white">
+      <h3 class="text-3xl font-headline font-bold mb-8">Informations</h3>
+      <div class="space-y-6">
+        <div class="flex items-start gap-4 group cursor-pointer" onclick="window.open('https://maps.google.com/?q=12+Avenue+des+Champs-Elysées+Paris','_blank')">
+          <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">location_on</span>
+          <div>
+            <p class="font-bold text-lg">Siège Social</p>
+            <p class="text-slate-400">12 Avenue des Champs-Élysées, 75008 Paris</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 group cursor-pointer" onclick="window.open('tel:0145678900')">
+          <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">call</span>
+          <div>
+            <p class="font-bold text-lg">Service Client</p>
+            <p class="text-slate-400">01 45 67 89 00 <span class="text-slate-500">(Lun-Ven, 9h-19h)</span></p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 group cursor-pointer" onclick="window.open('mailto:contact@andreani-renovation.fr')">
+          <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">mail</span>
+          <div>
+            <p class="font-bold text-lg">Email</p>
+            <p class="text-slate-400">contact@andreani-renovation.fr</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined text-secondary">schedule</span>
+          <div>
+            <p class="font-bold text-lg">Horaires</p>
+            <p class="text-slate-400">Lun – Ven : 9h00 – 19h00<br/>Sam : 10h00 – 17h00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map placeholder -->
+    <div class="h-80 w-full rounded-sm overflow-hidden border-4 border-slate-800 shadow-2xl relative">
+      <img alt="Carte Paris 8e" class="w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvWq-f3WOoL8Nh_V4aknNiGzK-dWqdpz3r2rvmjlmmduVWH01BOp2fJjRMceUt6UiDw6D3t4m3NU4zdnsMwmkHKS0kqqCl1nkOCzOBfjJiQZ_y2GxavdgqnBTK3nkW8h6btoXwRoxBohxG_5EY6baydhfdvo9nLUho-m8ngY37SvThHtXV5A0bMKS4k"/>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="bg-white/90 backdrop-blur-sm rounded-sm px-6 py-4 text-center shadow-xl">
+          <span class="material-symbols-outlined text-secondary text-3xl block mb-1" style="font-variation-settings:'FILL' 1">location_on</span>
+          <p class="font-bold text-primary text-sm">12 Av. des Champs-Élysées</p>
+          <p class="text-on-surface-variant text-xs">75008 Paris</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div class="flex gap-4">
+      <a href="#" class="w-12 h-12 rounded-full border-2 border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">photo_camera</span>
+      </a>
+      <a href="#" class="w-12 h-12 rounded-full border-2 border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">thumb_up</span>
+      </a>
+      <a href="#" class="w-12 h-12 rounded-full border-2 border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">business_center</span>
+      </a>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+<footer class="bg-primary text-white w-full py-16 px-6 md:px-8">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto mb-20">
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-2xl font-headline text-secondary mb-4">Andreani Rénovation</div>
+      <p class="text-slate-400 font-light max-w-md leading-relaxed mb-8">
+        Entreprise de rénovation haut de gamme spécialisée dans l'habitat résidentiel. Nous allions l'artisanat traditionnel français aux dernières innovations technologiques.
+      </p>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 rounded-full border border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center" href="#">
+          <span class="material-symbols-outlined text-lg">photo_camera</span>
+        </a>
+        <a class="w-10 h-10 rounded-full border border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center" href="#">
+          <span class="material-symbols-outlined text-lg">thumb_up</span>
+        </a>
+        <a class="w-10 h-10 rounded-full border border-slate-600 text-slate-400 hover:border-secondary hover:text-secondary transition-colors flex items-center justify-center" href="#">
+          <span class="material-symbols-outlined text-lg">business_center</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-bold mb-6 text-slate-200 uppercase tracking-widest text-sm">Services</h4>
+      <ul class="space-y-4 text-slate-400">
+        <li><a class="hover:text-secondary transition-colors" href="#services">Rénovation Totale</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#services">Maçonnerie</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#services">Menuiserie</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#services">Plomberie &amp; Chauffage</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold mb-6 text-slate-200 uppercase tracking-widest text-sm">Informations</h4>
+      <ul class="space-y-4 text-slate-400">
+        <li><a class="hover:text-secondary transition-colors" href="#">Mentions Légales</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#">Confidentialité</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#">RGE Certifications</a></li>
+        <li><a class="hover:text-secondary transition-colors" href="#">Garantie Décennale</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-8">
+    <div class="flex flex-wrap justify-center gap-8 opacity-50 hover:opacity-80 transition-all">
+      <img alt="RGE Qualibat" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1lrePTVBJGtLCJdf17FKQAcTOBK8MysYVUwdysef7KiznU3tziHhs43Vew_V6QQNVnF1M_odXs_l_DxJROtnckBPoJlcRy4qYDHp1Dg4UEtbc0Q4iP4F0uWtIdkUrwRHVJFlO_bAMQ8iwN3oxAQeadtI5iu8jZdYt2YbCUTBq7DSL9RIVSIMr9hO1JmOe-KGYFd0kfD2dqhgCvo-3DB_JWpowIvA_drYKDrzqtGpPxJ8C7xiuTY7vZMCmS3Y32XDeSA14Ewurl8"/>
+      <img alt="Assurance décennale" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD74NP0ynzOd2Ex8DwvTwJxImN327OvbxWfKsDh-AKhpDFa7p_AQ_8077Hkzwy-n0ZeBCzYYsH_yX0euopU48dPO3Zb2mDEfTS3WRct_GfP1owpd95w9O3-5kHdFdagxzP-O6cRyQhJnqRa1xErlP_6xjr9W_R99grTXewqgIhuCM2ful5_OgdvPSLprV3PlQjs7O40l4SvogC3UeoUZ9GUA9Qhzw-OENRq3zmM1AzDeSdGhNotGNWx7vjOdyJmrfM9izGPFeo0EfI"/>
+      <img alt="Artisan qualifié" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdeOix4G7-jy2WBt8Jk8aZ6xvaw0QoXyxbhocJ6DvKKRCfi5ZzKjdC7Sv1C5AsQMt6wz8h34gp_1AHigVcRDBrUDF8OBRhL1Fit2FtfauuNEijZAZ2Keq7GpQIdTAo6mrXZYwa-cbU1XP_FnM9MYluKVySFmDb0K0ZJ5j0iDErEI7RXxXh_C2QuLVJRgru_AIApHDB6jwXJAHD3VOKMLpk4NLdwG_2fu3lBW5vzh6hsWpiUpG0m6opPrfAd0bK7V9SsctMDK4rabo"/>
+    </div>
+    <p class="text-slate-500 text-sm font-light">© 2025 Andreani Rénovation. Excellence et Savoir-faire Français.</p>
+  </div>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════
+//  1. SCROLL PROGRESS BAR
+// ════════════════════════════════════════════════
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = scrolled + '%';
+});
+
+// ════════════════════════════════════════════════
+//  2. NAVBAR — shadow + active link + back to top
+// ════════════════════════════════════════════════
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('back-top');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('nav-scrolled', window.scrollY > 60);
+  backTop.classList.toggle('visible', window.scrollY > 500);
+
+  // Active nav highlight
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+
+// ════════════════════════════════════════════════
+//  3. MOBILE MENU
+// ════════════════════════════════════════════════
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const h1 = document.getElementById('h1'), h2 = document.getElementById('h2'), h3 = document.getElementById('h3');
+let menuOpen = false;
+
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  h1.style.transform = menuOpen ? 'rotate(45deg) translateY(7px)' : '';
+  h2.style.opacity = menuOpen ? '0' : '1';
+  h3.style.transform = menuOpen ? 'rotate(-45deg) translateY(-7px)' : '';
+});
+function closeMobileMenu() {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  h1.style.transform = h3.style.transform = '';
+  h2.style.opacity = '1';
+}
+
+// ════════════════════════════════════════════════
+//  4. SCROLL-REVEAL (IntersectionObserver)
+// ════════════════════════════════════════════════
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ════════════════════════════════════════════════
+//  5. BEFORE / AFTER HERO SLIDER
+// ════════════════════════════════════════════════
+const baContainer = document.getElementById('hero-ba');
+const baAfter = document.getElementById('ba-after-panel');
+const baDivider = document.getElementById('ba-divider');
+let isDragging = false;
+
+function setBaPosition(clientX) {
+  const rect = baContainer.getBoundingClientRect();
+  let pct = ((clientX - rect.left) / rect.width) * 100;
+  pct = Math.min(Math.max(pct, 5), 95);
+  baAfter.style.width = pct + '%';
+  baDivider.style.left = pct + '%';
+}
+
+baContainer.addEventListener('mousedown', e => { isDragging = true; setBaPosition(e.clientX); });
+window.addEventListener('mousemove', e => { if (isDragging) setBaPosition(e.clientX); });
+window.addEventListener('mouseup', () => isDragging = false);
+
+baContainer.addEventListener('touchstart', e => { isDragging = true; setBaPosition(e.touches[0].clientX); }, { passive: true });
+window.addEventListener('touchmove', e => { if (isDragging) setBaPosition(e.touches[0].clientX); }, { passive: true });
+window.addEventListener('touchend', () => isDragging = false);
+
+// Auto-animate on load
+let autoDir = -1, autoPos = 50;
+const autoAnim = setInterval(() => {
+  autoPos += autoDir * 0.3;
+  if (autoPos <= 20 || autoPos >= 80) autoDir *= -1;
+  baAfter.style.width = autoPos + '%';
+  baDivider.style.left = autoPos + '%';
+}, 16);
+baContainer.addEventListener('mousedown', () => clearInterval(autoAnim));
+baContainer.addEventListener('touchstart', () => clearInterval(autoAnim), { passive: true });
+
+// ════════════════════════════════════════════════
+//  6. ANIMATED COUNTERS
+// ════════════════════════════════════════════════
+function animateCounter(el, target, suffix, duration = 2000) {
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.counter-val').forEach(el => {
+        animateCounter(el, +el.dataset.target, el.dataset.suffix || '');
+      });
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+statsObserver.observe(document.getElementById('stats-section'));
+
+// Timeline line fill
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        document.getElementById('timeline-line').style.width = '100%';
+      }, 300);
+      timelineObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const processusSection = document.getElementById('processus');
+if (processusSection) timelineObserver.observe(processusSection);
+
+// ════════════════════════════════════════════════
+//  7. TESTIMONIALS CAROUSEL
+// ════════════════════════════════════════════════
+const track = document.getElementById('carousel-track');
+const dotsContainer = document.getElementById('carousel-dots');
+const totalCards = track.children.length;
+let currentSlide = 0;
+
+function getSlidesPerView() {
+  return window.innerWidth >= 768 ? 3 : 1;
+}
+
+function totalSlides() {
+  return totalCards - getSlidesPerView() + 1;
+}
+
+function updateCarousel(animate = true) {
+  const perView = getSlidesPerView();
+  const cardPct = 100 / perView;
+  track.style.transition = animate ? 'transform .55s cubic-bezier(.4,0,.2,1)' : 'none';
+  track.style.transform = `translateX(-${currentSlide * cardPct}%)`;
+
+  // Update dots
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < totalSlides(); i++) {
+    const dot = document.createElement('button');
+    dot.className = `w-2 h-2 rounded-full transition-all ${i === currentSlide ? 'gold-gradient w-6' : 'bg-outline-variant'}`;
+    dot.addEventListener('click', () => { currentSlide = i; updateCarousel(); });
+    dotsContainer.appendChild(dot);
+  }
+}
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  currentSlide = Math.max(0, currentSlide - 1);
+  updateCarousel();
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  currentSlide = Math.min(totalSlides() - 1, currentSlide + 1);
+  updateCarousel();
+});
+window.addEventListener('resize', () => {
+  currentSlide = Math.min(currentSlide, totalSlides() - 1);
+  updateCarousel(false);
+});
+
+// Set card widths
+function setCardWidths() {
+  const perView = getSlidesPerView();
+  Array.from(track.children).forEach(c => {
+    c.style.flex = `0 0 ${100 / perView}%`;
+  });
+  updateCarousel(false);
+}
+setCardWidths();
+
+// Auto-play
+let autoPlay = setInterval(() => {
+  currentSlide = currentSlide >= totalSlides() - 1 ? 0 : currentSlide + 1;
+  updateCarousel();
+}, 5000);
+['prev-btn','next-btn'].forEach(id => {
+  document.getElementById(id).addEventListener('click', () => {
+    clearInterval(autoPlay);
+    autoPlay = setInterval(() => {
+      currentSlide = currentSlide >= totalSlides() - 1 ? 0 : currentSlide + 1;
+      updateCarousel();
+    }, 5000);
+  });
+});
+
+// Touch swipe on carousel
+let touchStartX = 0;
+track.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0) currentSlide = Math.min(totalSlides() - 1, currentSlide + 1);
+    else currentSlide = Math.max(0, currentSlide - 1);
+    updateCarousel();
+  }
+});
+
+// ════════════════════════════════════════════════
+//  8. PORTFOLIO FILTER
+// ════════════════════════════════════════════════
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+
+    // Update active button style
+    filterBtns.forEach(b => {
+      b.className = 'filter-btn px-6 py-2 text-primary border border-outline-variant hover:bg-surface-container rounded-full transition-all font-medium';
+    });
+    btn.className = 'filter-btn px-6 py-2 bg-primary text-white rounded-full font-medium transition-all';
+
+    portfolioItems.forEach(item => {
+      const match = filter === 'all' || item.dataset.category === filter;
+      item.style.transition = 'opacity .4s, transform .4s';
+      item.style.opacity = match ? '1' : '0';
+      item.style.transform = match ? 'scale(1)' : 'scale(0.95)';
+      item.style.pointerEvents = match ? 'auto' : 'none';
+      item.style.position = match ? '' : 'absolute';
+      item.style.visibility = match ? 'visible' : 'hidden';
+    });
+  });
+});
+
+// ════════════════════════════════════════════════
+//  9. LIGHTBOX
+// ════════════════════════════════════════════════
+function openLightbox(card) {
+  const img = card.querySelector('img');
+  if (!img) return;
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox-img').alt = img.alt;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ════════════════════════════════════════════════
+//  10. CONTACT FORM + FILE UPLOAD
+// ════════════════════════════════════════════════
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+const fileList = document.getElementById('file-list');
+const dropLabel = document.getElementById('drop-label');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-secondary'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-secondary'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('border-secondary');
+  handleFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+function handleFiles(files) {
+  fileList.innerHTML = '';
+  Array.from(files).forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-2 text-sm text-slate-600 bg-surface-container px-3 py-2 rounded';
+    row.innerHTML = `<span class="material-symbols-outlined text-secondary text-base">image</span> ${f.name} <span class="ml-auto text-xs text-slate-400">${(f.size/1024).toFixed(0)} Ko</span>`;
+    fileList.appendChild(row);
+  });
+  if (files.length) dropLabel.innerHTML = `<span class="text-secondary font-semibold">${files.length} fichier(s) sélectionné(s)</span>`;
+}
+
+// Form validation & submission
+const form = document.getElementById('contact-form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let valid = true;
+
+  const name = document.getElementById('f-name');
+  const email = document.getElementById('f-email');
+  const phone = document.getElementById('f-phone');
+  const errName = document.getElementById('err-name');
+  const errEmail = document.getElementById('err-email');
+  const errPhone = document.getElementById('err-phone');
+
+  // Reset errors
+  [errName, errEmail, errPhone].forEach(el => el.classList.add('hidden'));
+  [name, email, phone].forEach(el => el.classList.remove('border-red-400'));
+
+  if (!name.value.trim()) {
+    errName.classList.remove('hidden'); name.classList.add('border-red-400'); valid = false;
+  }
+  if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+    errEmail.classList.remove('hidden'); email.classList.add('border-red-400'); valid = false;
+  }
+  if (!phone.value.match(/^[\d\s\+\-\(\)]{8,}$/)) {
+    errPhone.classList.remove('hidden'); phone.classList.add('border-red-400'); valid = false;
+  }
+
+  if (!valid) return;
+
+  // Simulate submission
+  const btn = document.getElementById('submit-btn');
+  document.getElementById('btn-label').classList.add('hidden');
+  document.getElementById('btn-loading').classList.remove('hidden');
+  btn.disabled = true;
+
+  setTimeout(() => {
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }, 1800);
+});
+</script>
+
+</body>
+</html>
